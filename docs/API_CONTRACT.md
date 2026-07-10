@@ -152,9 +152,49 @@ Notes:
 
 ## 10. Endpoint catalog — depot (maintained with implementation)
 
-> Same conventions. Areas: `receiving`, `putaway`, `replenishment`, `waves`,
-> `picking`, `packing`, `shipping`, `counting`, `returns`, `crossdock`, `kitting`.
-> Populated as each depot roadmap phase lands (see depot repo docs).
+> Same conventions. Planned surface (request/response schemas land with each phase):
+
+### 10.1 `receiving`
+`start_receipt`, `get_receipt`, `record_line` (scan-driven, idem:required),
+`assign_to_handling_unit`, `confirm_receipt` (posts voucher, idem:required),
+`list_expected` (ASNs/POs due).
+
+### 10.2 `putaway`
+`suggest_location` (strategy output), `confirm_putaway` (idem:required),
+`override_location` (permission-gated).
+
+### 10.3 `replenishment`
+`demand_summary`, `confirm_replenishment` (idem:required).
+
+### 10.4 `waves`
+`plan_preview`, `create_wave`, `release_wave` (background, idem:required),
+`wave_status`, `cancel_wave`.
+
+### 10.5 `picking`
+`confirm_pick` (idem:required, supports short-pick payload), `report_short`,
+`skip_and_requeue`.
+
+### 10.6 `packing`
+`open_carton`, `verify_item` (scan), `close_carton` (idem:required),
+`suggest_cartons`.
+
+### 10.7 `shipping`
+`stage_handling_unit` (idem:required), `create_load`, `add_to_load`,
+`confirm_load` / `ship_confirm` (posts DNs, idem:required), `load_documents`.
+
+### 10.8 `counting`
+`next_count`, `submit_count` (blind-safe, idem:required), `approve_variance`,
+`post_cycle` (background, idem:required).
+
+### 10.9 `returns`
+`start_return_receipt`, `record_return_line` (idem:required),
+`set_disposition` (idem:required).
+
+### 10.10 `crossdock`
+`match_opportunities`, `confirm_crossdock_move` (idem:required).
+
+### 10.11 `kitting`
+`start_kitting`, `confirm_build` (posts Repack, idem:required), `confirm_dekit`.
 
 ## 11. Forward-compatibility notes (middleware & connectors)
 

@@ -119,6 +119,12 @@ Consequences (full reasoning in Decision Log):
 - Invariant: per item/batch within a warehouse, the sum of quantities attributed to
   storage locations/HUs must reconcile to the ERPNext warehouse balance. Depot's cycle
   counting and an internal reconciliation report enforce/verify this.
+- Allocation: depot's Wave Allocation table is the authoritative availability
+  protection at location/HU grain (core Stock Reservation Entry is not used in v1 —
+  it is mutually hostile with Pick List; see D-010). Consequence: **WMS-managed
+  warehouses must be operated through depot** — out-of-band manual ERPNext postings
+  against them are guarded only by the ledger's negative-stock rules and are surfaced
+  by the reconciliation report as exceptions.
 - Warehouse-granularity design per site is therefore a deployment decision (e.g. one
   ERPNext warehouse per building or per zone); the location model works under any
   granularity because it always nests within exactly one warehouse (and inherits its

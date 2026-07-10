@@ -1,0 +1,247 @@
+{
+ "actions": [],
+ "autoname": "format:SL-{##########}",
+ "creation": "2026-07-10 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "location_code",
+  "location_type",
+  "status",
+  "column_break_head",
+  "warehouse",
+  "company",
+  "parent_storage_location",
+  "is_group",
+  "identity_section",
+  "barcode",
+  "column_break_identity",
+  "pick_sequence",
+  "capacity_section",
+  "max_handling_units",
+  "column_break_cap1",
+  "max_weight_kg",
+  "column_break_cap2",
+  "max_volume_m3",
+  "attributes_section",
+  "temperature_zone",
+  "notes",
+  "lft",
+  "rgt",
+  "old_parent"
+ ],
+ "fields": [
+  {
+   "fieldname": "location_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Location Code",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "location_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Location Type",
+   "options": "Storage Location Type",
+   "reqd": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Active\nBlocked\nMaintenance"
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1,
+   "search_index": 1,
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "warehouse.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "parent_storage_location",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Parent Storage Location",
+   "options": "Storage Location"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_group",
+   "fieldtype": "Check",
+   "label": "Is Group"
+  },
+  {
+   "fieldname": "identity_section",
+   "fieldtype": "Section Break",
+   "label": "Identity"
+  },
+  {
+   "description": "Scannable identifier. Defaults to the document name.",
+   "fieldname": "barcode",
+   "fieldtype": "Data",
+   "label": "Barcode",
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_identity",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Ordering used for pick-path sequencing within the warehouse.",
+   "fieldname": "pick_sequence",
+   "fieldtype": "Int",
+   "label": "Pick Sequence",
+   "search_index": 1
+  },
+  {
+   "fieldname": "capacity_section",
+   "fieldtype": "Section Break",
+   "label": "Capacity (0 = unlimited)"
+  },
+  {
+   "default": "0",
+   "fieldname": "max_handling_units",
+   "fieldtype": "Int",
+   "label": "Max Handling Units"
+  },
+  {
+   "fieldname": "column_break_cap1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "max_weight_kg",
+   "fieldtype": "Float",
+   "label": "Max Weight (kg)"
+  },
+  {
+   "fieldname": "column_break_cap2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "max_volume_m3",
+   "fieldtype": "Float",
+   "label": "Max Volume (m³)"
+  },
+  {
+   "fieldname": "attributes_section",
+   "fieldtype": "Section Break",
+   "label": "Attributes"
+  },
+  {
+   "fieldname": "temperature_zone",
+   "fieldtype": "Link",
+   "label": "Temperature Zone",
+   "options": "Temperature Zone"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "lft",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Left",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "rgt",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Right",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "old_parent",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "ignore_user_permissions": 1,
+   "label": "Old Parent",
+   "options": "Storage Location",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_tree": 1,
+ "links": [],
+ "modified": "2026-07-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Storage Locations",
+ "name": "Storage Location",
+ "naming_rule": "Expression",
+ "nsm_parent_field": "parent_storage_location",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Operations Supervisor",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Operations Operator"
+  }
+ ],
+ "search_fields": "location_code,warehouse,location_type",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "location_code",
+ "track_changes": 1
+}

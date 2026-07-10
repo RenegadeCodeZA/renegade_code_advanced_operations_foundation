@@ -1,0 +1,103 @@
+{
+ "actions": [],
+ "autoname": "prompt",
+ "creation": "2026-07-10 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "depth_hint",
+  "holds_stock",
+  "column_break_1",
+  "is_staging",
+  "is_dock",
+  "is_quarantine",
+  "description"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "description": "Ordering aid when building hierarchies (Zone=1 ... Position=5).",
+   "fieldname": "depth_hint",
+   "fieldtype": "Int",
+   "label": "Depth Hint"
+  },
+  {
+   "default": "0",
+   "description": "Only locations of a stock-holding type may contain handling units or loose stock.",
+   "fieldname": "holds_stock",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Holds Stock"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_staging",
+   "fieldtype": "Check",
+   "label": "Is Staging"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_dock",
+   "fieldtype": "Check",
+   "label": "Is Dock"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_quarantine",
+   "fieldtype": "Check",
+   "label": "Is Quarantine"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-07-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Storage Locations",
+ "name": "Storage Location Type",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Operations Supervisor"
+  },
+  {
+   "read": 1,
+   "role": "Operations Operator"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

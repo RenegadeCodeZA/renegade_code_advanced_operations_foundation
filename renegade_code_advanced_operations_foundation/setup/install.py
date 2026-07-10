@@ -13,12 +13,37 @@ OPERATIONS_SETTINGS_DEFAULTS = {
 }
 
 
+DEFAULT_LOCATION_TYPES = [
+	{"name": "Zone", "depth_hint": 1, "holds_stock": 0},
+	{"name": "Aisle", "depth_hint": 2, "holds_stock": 0},
+	{"name": "Rack", "depth_hint": 3, "holds_stock": 0},
+	{"name": "Level", "depth_hint": 4, "holds_stock": 0},
+	{"name": "Position", "depth_hint": 5, "holds_stock": 1},
+	{"name": "Receiving", "depth_hint": 1, "holds_stock": 1},
+	{"name": "Staging Lane", "depth_hint": 1, "holds_stock": 1, "is_staging": 1},
+	{"name": "Dock", "depth_hint": 1, "holds_stock": 1, "is_dock": 1},
+	{"name": "Quarantine", "depth_hint": 1, "holds_stock": 1, "is_quarantine": 1},
+]
+
+
 def after_install():
 	ensure_operations_settings_defaults()
+	ensure_location_types()
 
 
 def after_migrate():
 	ensure_operations_settings_defaults()
+	ensure_location_types()
+
+
+def ensure_location_types():
+	"""Seed the standard location types (idempotent; user-extensible data)."""
+	for spec in DEFAULT_LOCATION_TYPES:
+		if frappe.db.exists("Storage Location Type", spec["name"]):
+			continue
+		doc = frappe.get_doc({"doctype": "Storage Location Type", **spec})
+		doc.flags.ignore_permissions = True
+		doc.insert()
 
 
 def ensure_operations_settings_defaults():

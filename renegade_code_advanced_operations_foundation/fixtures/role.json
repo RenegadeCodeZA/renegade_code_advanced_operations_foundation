@@ -1,0 +1,23 @@
+[
+ {
+  "doctype": "Role",
+  "name": "Operations Operator",
+  "role_name": "Operations Operator",
+  "desk_access": 1,
+  "is_custom": 1
+ },
+ {
+  "doctype": "Role",
+  "name": "Operations Supervisor",
+  "role_name": "Operations Supervisor",
+  "desk_access": 1,
+  "is_custom": 1
+ },
+ {
+  "doctype": "Role",
+  "name": "Operations Manager",
+  "role_name": "Operations Manager",
+  "desk_access": 1,
+  "is_custom": 1
+ }
+]

@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "creation": "2026-07-10 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "events_section",
+  "enable_event_log",
+  "event_retention_days",
+  "api_section",
+  "idempotency_ttl_hours",
+  "column_break_api",
+  "task_claim_limit",
+  "scan_label_section",
+  "default_label_renderer",
+  "scan_fallback_to_core"
+ ],
+ "fields": [
+  {
+   "fieldname": "events_section",
+   "fieldtype": "Section Break",
+   "label": "Events"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_event_log",
+   "fieldtype": "Check",
+   "label": "Persist Operations Events"
+  },
+  {
+   "default": "180",
+   "fieldname": "event_retention_days",
+   "fieldtype": "Int",
+   "label": "Event Retention (Days)"
+  },
+  {
+   "fieldname": "api_section",
+   "fieldtype": "Section Break",
+   "label": "API"
+  },
+  {
+   "default": "48",
+   "fieldname": "idempotency_ttl_hours",
+   "fieldtype": "Int",
+   "label": "Idempotency Key TTL (Hours)"
+  },
+  {
+   "fieldname": "column_break_api",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "3",
+   "description": "Maximum tasks an employee may hold claimed at once via queue pull. 0 = unlimited.",
+   "fieldname": "task_claim_limit",
+   "fieldtype": "Int",
+   "label": "Task Claim Limit"
+  },
+  {
+   "fieldname": "scan_label_section",
+   "fieldtype": "Section Break",
+   "label": "Scanning and Labels"
+  },
+  {
+   "default": "HTML",
+   "fieldname": "default_label_renderer",
+   "fieldtype": "Select",
+   "label": "Default Label Renderer",
+   "options": "HTML"
+  },
+  {
+   "default": "1",
+   "description": "If a scan is not resolved by the foundation pipeline, fall back to ERPNext's scan_barcode lookup.",
+   "fieldname": "scan_fallback_to_core",
+   "fieldtype": "Check",
+   "label": "Fall Back to ERPNext Barcode Lookup"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-07-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Operations Foundation",
+ "name": "Operations Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Operations Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

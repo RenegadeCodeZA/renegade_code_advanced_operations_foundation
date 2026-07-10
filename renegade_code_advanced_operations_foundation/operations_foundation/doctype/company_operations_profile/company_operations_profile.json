@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "autoname": "field:company",
+ "creation": "2026-07-10 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "identifiers_section",
+  "hu_id_mode",
+  "column_break_ids",
+  "gs1_company_prefix",
+  "sscc_extension_digit"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "identifiers_section",
+   "fieldtype": "Section Break",
+   "label": "Identifiers and Numbering"
+  },
+  {
+   "default": "Internal Series",
+   "description": "How handling unit (LPN) identifiers are generated for this company.",
+   "fieldname": "hu_id_mode",
+   "fieldtype": "Select",
+   "label": "Handling Unit ID Mode",
+   "options": "Internal Series\nSSCC"
+  },
+  {
+   "fieldname": "column_break_ids",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "GS1 company prefix used for SSCC (and future GTIN) generation.",
+   "fieldname": "gs1_company_prefix",
+   "fieldtype": "Data",
+   "label": "GS1 Company Prefix"
+  },
+  {
+   "default": "0",
+   "fieldname": "sscc_extension_digit",
+   "fieldtype": "Select",
+   "label": "SSCC Extension Digit",
+   "options": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-07-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Operations Foundation",
+ "name": "Company Operations Profile",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Operations Supervisor"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

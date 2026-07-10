@@ -12,5 +12,39 @@ app_license = "Proprietary"
 
 required_apps = ["erpnext", "hrms"]
 
-# Hooks are added incrementally as the roadmap phases land.
-# See docs/ARCHITECTURE.md for the module map and integration contracts.
+# Installation / migration
+# ------------------------
+after_install = ["renegade_code_advanced_operations_foundation.setup.install.after_install"]
+after_migrate = ["renegade_code_advanced_operations_foundation.setup.install.after_migrate"]
+
+# Fixtures
+# --------
+fixtures = [
+	{"dt": "Role", "filters": [["name", "in", ["Operations Operator", "Operations Supervisor", "Operations Manager"]]]},
+]
+
+# Scheduled Tasks
+# ---------------
+scheduler_events = {
+	"daily": [
+		"renegade_code_advanced_operations_foundation.services.idempotency.purge_expired_keys",
+		"renegade_code_advanced_operations_foundation.services.events.purge_expired_events",
+	],
+}
+
+# Extension hooks DEFINED by this app (consumed by depot / future forge):
+#   renegade_ops_config_keys       — config-key registry {key: {type, default, description}}
+#   renegade_ops_strategies        — strategy registry {domain: {name: "dotted.path"}}
+#   renegade_ops_event_subscribers — event fan-out {topic_pattern: ["dotted.path", ...]}
+#   renegade_ops_scan_resolvers    — additional scan-resolution steps (F5)
+#   renegade_ops_label_context     — label render context providers (F5)
+#   renegade_ops_task_types        — task-type seeds + sync-back handlers (F4)
+
+# Foundation's own config-key registrations
+renegade_ops_config_keys = {
+	"foundation.hu.nesting_max_depth": {
+		"type": "int",
+		"default": 3,
+		"description": "Maximum handling-unit nesting depth (carton in pallet = 2).",
+	},
+}

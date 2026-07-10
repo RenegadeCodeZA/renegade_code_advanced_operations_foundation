@@ -33,11 +33,67 @@ DEFAULT_HU_TYPES = [
 ]
 
 
+DEFAULT_LABEL_TEMPLATES = [
+	{
+		"name": "Standard Handling Unit Label",
+		"label_type": "Handling Unit",
+		"renderer": "HTML",
+		"width_mm": 100,
+		"height_mm": 150,
+		"is_default_for_type": 1,
+		"body": (
+			"<div class=\"hu-label\">\n"
+			"  <div class=\"head\">{{ hu.hu_type }} — {{ hu.company }}</div>\n"
+			"  <div class=\"code\">{{ hu.handling_unit }}</div>\n"
+			"  <div class=\"barcode\">{{ barcode_svg(hu.handling_unit) }}</div>\n"
+			"  <div class=\"meta\">WH: {{ hu.warehouse }}</div>\n"
+			"  {% if hu.contents %}<table class=\"contents\">\n"
+			"  {% for line in hu.contents[:6] %}<tr><td>{{ line.item_code }}</td>"
+			"<td>{{ line.qty }} {{ line.uom }}</td><td>{{ line.batch_no or '' }}</td></tr>{% endfor %}\n"
+			"  </table>{% endif %}\n"
+			"  <div class=\"printed\">{{ now }}</div>\n"
+			"</div>"
+		),
+		"css": (
+			".hu-label { padding: 4mm; }\n"
+			".head { font-size: 10pt; }\n"
+			".code { font-size: 16pt; font-weight: bold; margin: 2mm 0; }\n"
+			".barcode svg { width: 90mm; height: 20mm; }\n"
+			".contents { width: 100%; font-size: 8pt; border-collapse: collapse; }\n"
+			".contents td { border-bottom: 0.2mm solid #999; padding: 1mm; }\n"
+			".printed { font-size: 7pt; margin-top: 2mm; }"
+		),
+	},
+	{
+		"name": "Standard Location Label",
+		"label_type": "Storage Location",
+		"renderer": "HTML",
+		"width_mm": 100,
+		"height_mm": 50,
+		"is_default_for_type": 1,
+		"body": (
+			"<div class=\"loc-label\">\n"
+			"  <div class=\"code\">{{ location.location_code }}</div>\n"
+			"  <div class=\"barcode\">{{ barcode_svg(location.barcode) }}</div>\n"
+			"  <div class=\"meta\">{{ location.warehouse }} · {{ location.location_type }}</div>\n"
+			"</div>"
+		),
+		"css": (
+			".loc-label { padding: 3mm; text-align: center; }\n"
+			".code { font-size: 20pt; font-weight: bold; }\n"
+			".barcode svg { width: 80mm; height: 15mm; }\n"
+			".meta { font-size: 8pt; }"
+		),
+	},
+]
+
+
 def after_install():
 	ensure_operations_settings_defaults()
 	ensure_location_types()
 	ensure_hu_types()
 	ensure_task_types()
+	ensure_label_templates()
 
 
 def after_migrate():
@@ -45,6 +101,18 @@ def after_migrate():
 	ensure_location_types()
 	ensure_hu_types()
 	ensure_task_types()
+	ensure_label_templates()
+
+
+def ensure_label_templates():
+	"""Seed the standard label templates (idempotent; users may clone/replace
+	and re-point the default flag — seeds are only created, never overwritten)."""
+	for spec in DEFAULT_LABEL_TEMPLATES:
+		if frappe.db.exists("Label Template", spec["name"]):
+			continue
+		doc = frappe.get_doc({"doctype": "Label Template", **spec})
+		doc.flags.ignore_permissions = True
+		doc.insert()
 
 
 def ensure_task_types():

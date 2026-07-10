@@ -17,6 +17,10 @@ required_apps = ["erpnext", "hrms"]
 after_install = ["renegade_code_advanced_operations_foundation.setup.install.after_install"]
 after_migrate = ["renegade_code_advanced_operations_foundation.setup.install.after_migrate"]
 
+# Desk includes
+# -------------
+app_include_js = "renegade_ops_scanner.bundle.js"
+
 # Fixtures
 # --------
 fixtures = [

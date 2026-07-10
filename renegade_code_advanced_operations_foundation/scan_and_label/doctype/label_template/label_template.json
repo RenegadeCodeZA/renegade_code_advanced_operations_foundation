@@ -1,0 +1,136 @@
+{
+ "actions": [],
+ "autoname": "prompt",
+ "creation": "2026-07-10 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "label_type",
+  "renderer",
+  "column_break_head",
+  "width_mm",
+  "height_mm",
+  "is_default_for_type",
+  "body_section",
+  "body",
+  "css_section",
+  "css",
+  "description"
+ ],
+ "fields": [
+  {
+   "default": "Generic",
+   "fieldname": "label_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Label Type",
+   "options": "Handling Unit\nStorage Location\nItem\nDocument\nGeneric",
+   "reqd": 1
+  },
+  {
+   "default": "HTML",
+   "description": "Rendering engine. ZPL arrives as an additional renderer without redesign (D-019).",
+   "fieldname": "renderer",
+   "fieldtype": "Select",
+   "label": "Renderer",
+   "options": "HTML",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "100",
+   "fieldname": "width_mm",
+   "fieldtype": "Float",
+   "label": "Width (mm)"
+  },
+  {
+   "default": "150",
+   "fieldname": "height_mm",
+   "fieldtype": "Float",
+   "label": "Height (mm)"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_default_for_type",
+   "fieldtype": "Check",
+   "label": "Default For Type"
+  },
+  {
+   "fieldname": "body_section",
+   "fieldtype": "Section Break",
+   "label": "Template Body (Jinja)"
+  },
+  {
+   "description": "Context: entity fields per label type + helpers barcode_svg(value), qr_svg(value), now. See services/labels.py.",
+   "fieldname": "body",
+   "fieldtype": "Code",
+   "label": "Body",
+   "options": "Jinja",
+   "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "css_section",
+   "fieldtype": "Section Break",
+   "label": "CSS"
+  },
+  {
+   "fieldname": "css",
+   "fieldtype": "Code",
+   "label": "CSS",
+   "options": "CSS"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-07-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Scan and Label",
+ "name": "Label Template",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Operations Supervisor"
+  },
+  {
+   "read": 1,
+   "role": "Operations Operator"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

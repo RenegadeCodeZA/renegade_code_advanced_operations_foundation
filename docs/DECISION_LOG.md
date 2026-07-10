@@ -99,3 +99,168 @@ requirement without coupling deploys to commits.
 
 **Rejected:** stronghold git-pull pattern (slow inner loop); editing inside the container
 via docker exec (loses native tooling, slow).
+
+## D-005 — Two-ledger model; side-table linkage instead of Inventory Dimension (v1)
+
+**Date:** 2026-07-10
+**Context:** Research memo 01 confirms v16 has no physical-location concept in stock;
+Warehouse (nested-set, leaf-only stock) is the ledger boundary; `Bin` is a balance
+cache. Two sanctioned bridges exist for carrying physical detail: (a) our own side
+doctypes linked by `voucher_no`/`voucher_detail_no`, (b) ERPNext `Inventory Dimension`,
+which auto-adds custom fields onto SLE + all stock vouchers and can enforce
+per-dimension negative stock.
+
+**Decision:** v1 uses the **side-table model**: foundation doctypes (Storage Location,
+Handling Unit, contents/movements) are the physical truth; when a commercial posting
+occurs, our documents store the ERPNext voucher references. No Inventory Dimension.
+
+**Reasoning:** (1) HU/location micro-moves inside a warehouse post no SLEs at all, so a
+dimension on SLE would hold only partial truth anyway. (2) Inventory Dimension adds
+columns and write overhead to the hottest table (SLE) across ALL companies/flows even
+where WMS is off. (3) Dimension reference_document restrictions and warehouse-coarse
+reservation don't fit HU-level truth. Documented as a revisit option if a client needs
+ledger-native per-location enforcement.
+
+**Rejected:** modeling locations as Warehouses (lft/rgt rebalance on every insert,
+Bin-row explosion, leaf-only rule — memo 01 §3/4); writing SLE/Bin directly (forbidden).
+
+## D-006 — Allocation strategy: reuse Stock Reservation Entry at warehouse level, own soft-allocation beneath
+
+**Date:** 2026-07-10
+**Context:** v16 Stock Reservation Entry (SRE) is Sales-Order-only and
+warehouse-granular, but is honored by the ledger's negative-stock guard.
+
+**Decision:** Depot wave allocation creates/uses SRE for Sales-Order-driven demand so
+ERPNext availability/promising stays correct, and maintains its own finer-grained
+allocation (location + handling-unit + batch/serial) in depot doctypes, kept in sync
+with the SRE lifecycle. Non-SO demand (transfers, production later) uses our
+soft-allocation only.
+
+**Reasoning:** Keeps core availability semantics intact for every other ERPNext
+consumer while giving the WMS the granularity core lacks. Avoids forking or
+generalizing SRE (core restricts voucher types at validation).
+
+## D-007 — Posting discipline (from memo 01)
+
+**Date:** 2026-07-10
+**Decision:** All stock effects post through standard submittable vouchers via
+server-side `frappe.new_doc → insert → submit` (Stock Entry incl. two-leg transit
+moves, Purchase Receipt, Delivery Note, Stock Reconciliation for counts); always
+posted at "now" (no backdating — repost cost); corrections are forward-dated
+adjustments; many lines batched per voucher; concurrency-aware (per item+warehouse
+serialization point in stock_ledger); SBB via `SerialBatchCreation` (never legacy
+serial_no/batch_no strings); Stock Settings gates (frozen dates, backdate roles)
+respected by service accounts.
+
+## D-008 — Performer pattern: Employee link + activity log rows (from memo 04)
+
+**Date:** 2026-07-10
+**Context:** Job Card (the core analog of directed work) records performers as Employee
+links on time-log rows, not a header FK; Employee lives in ERPNext core (not HRMS);
+HRMS shift lookup (`get_employee_shift`) is a pure query surface.
+
+**Decision:** `Operations Task` carries a single claiming performer (Link → Employee,
+resolved from `frappe.session.user`), plus an append-only activity/event trail capable
+of holding per-performer records. Future shift-awareness/attendance gating are
+query-time filters in assignment services (via HRMS APIs when installed); productivity
+capture reads the activity trail. No schema change needed later; no custom fields on
+Employee; multi-operator work lands as additional activity rows (Job Card pattern).
+
+## D-009 — Forge integration contract: wrap, never duplicate
+
+**Date:** 2026-07-10
+**Context:** Memo 04 — Job Card already owns operation/workstation/time-logs/sequence
++ capacity checks; WO statuses are derived from submitted Stock Entries; the greedy
+capacity slot-filler in core is the seam a future MES replaces.
+
+**Decision (contract for forge, honored by foundation design now):**
+1. Foundation Task references external work via polymorphic reference fields — forge
+   tasks will point at Job Card / Work Order and drive core whitelisted APIs
+   (start_timer / complete_job_card etc.); the Task engine never re-models operations.
+2. Task status for wrapped work must be derivable/reconcilable from the wrapped
+   document, mirroring how WO derives from Stock Entries — the engine exposes a
+   sync-back hook per task type for this.
+3. Material staging seam: staging tasks reference Work Order (Item) and emit Pick
+   List / Stock Entry through the same posting services depot uses; our locations
+   always reduce to an ERPNext Warehouse (line-side = location under WIP warehouse).
+4. Unit-level genealogy is ours: core links consumption/production only at voucher
+   level; foundation genealogy records row-level parentage keyed on
+   (voucher, bundle row) — used by depot custody now, forge produced-from later.
+5. Scan flows must tolerate serials pre-created as "Inactive" (WO submit) that
+   activate at manufacture.
+
+## D-010 — Outbound allocation: own allocation is authoritative; core Pick List as completion-time mirror; NO SRE in v1 (supersedes D-006)
+
+**Date:** 2026-07-10
+**Context:** Memo 02 hard facts: an SO with Stock Reservation Entries cannot be picked
+(`validate_sales_order`, pick_list.py:244); a submitted Pick List with SREs becomes
+immutable (`on_update_after_submit`, :343); Pick List posts no stock and holds no
+reservation/lock (race windows are real); PL submit is what stamps SO
+`picked_qty`/`per_picked`.
+
+**Decision:** Depot's wave→pick→pack execution is protected exclusively by our own
+allocation model (location + HU + batch/serial granularity). We do NOT create Stock
+Reservation Entries in v1. At pick completion, depot creates and submits a core Pick
+List as a ledger-side mirror (correct timing for SO picked-status, gives DN
+`against_pick_list` linkage), then Delivery Note at ship confirmation.
+
+**Reasoning:** SRE + Pick List are mutually hostile in core; SRE timing (only on
+submitted PLs) offers no protection during the actual pick window anyway. Our
+allocation must exist regardless (core has nothing at LPN/location grain).
+**Consequence documented:** WMS-managed warehouses must be operated through depot;
+availability defense against out-of-band ERPNext postings on those warehouses is the
+negative-stock guard plus operational discipline (flagged in ARCHITECTURE §5).
+**Revisit:** optional per-client SRE mode later if core relaxes the SO/PL restriction.
+
+## D-011 — Core Putaway Rule stays unused and empty
+
+**Date:** 2026-07-10
+**Context:** `validate_putaway_capacity` activates globally the moment ONE Putaway
+Rule record exists and rejects rows on (item, warehouse) capacity math it alone
+understands (memo 02 §1) — it would fight depot's directed putaway.
+
+**Decision:** Depot never creates Putaway Rule records; `apply_putaway_rule` stays
+off; D1 ships a pre-flight check that raises a supervisor exception if any Putaway
+Rule records exist on the site (with a report listing them).
+
+## D-012 — Quality: quarantine locations + our holds orchestrate; core QI optional per config; RMA inspection is ours
+
+**Date:** 2026-07-10
+**Context:** Memo 02 §7-10: QI is programmatically creatable for 7 voucher types and
+can hard-block submits (`action_if_quality_inspection_is_rejected="Stop"`), but has no
+hold/disposition workflow; **returns bypass core QI entirely** (`validate_inspection`
+skips `is_return`); rejected receipt stock values at ZERO unless Buying Settings flag
+set; sales returns default into `Company.default_warehouse_for_sales_return`.
+
+**Decision:** Foundation quality primitives (holds + triggers + disposition) are the
+workflow; physical quarantine is a Storage Location/zone (optionally a dedicated
+warehouse per deployment config); core QI records are created/required when
+configuration says so (leveraging the Stop gate for PR-time enforcement). Depot RMA
+inspection runs entirely on our primitives since core exempts returns. Receiving uses
+accepted-warehouse + our quarantine locations rather than ERPNext `rejected_warehouse`
+by default (zero-valuation trap); reject-disposition posts explicit moves/write-offs.
+
+## D-013 — Physical kitting via Stock Entry Repack; Product Bundle only for sales-side packing
+
+**Date:** 2026-07-10 — per memo 02 §11: Product Bundle parents are forced non-stock
+and move no inventory; Repack is the valued physical mechanism. De-kit = reverse
+Repack. Depot kitting services post Repack entries; Product Bundle explosion (Packed
+Items) is respected in picking/packing when clients use it for sales kits.
+
+## D-014 — Transfer posting map (fixed vocabulary for depot services)
+
+**Date:** 2026-07-10 — per memos 01 §9 / 02 §15:
+- Intra-warehouse physical moves: foundation-only (no ERPNext posting).
+- Cross-warehouse same-company: Stock Entry Material Transfer; two-leg
+  (`add_to_transit` → `make_stock_in_entry`) when transit visibility is needed.
+- Intra-company "sales-like" moves: internal DN with per-item `target_warehouse`.
+- Cross-company: internal DN → `make_inter_company_purchase_receipt`.
+- Receiving against these = depot receiving flows on the inbound leg.
+
+## D-015 — Shipping model is ours; link out to core at the edges
+
+**Date:** 2026-07-10 — per memo 02 §16: core has no staging/load/manifest/dock and
+Shipment parcels don't reference items/DN lines. Depot owns Staging Lane (locations),
+Load, Manifest + parcel↔LPN↔DN-line mapping; posts DNs at ship-confirm and optionally
+creates core Shipment records for carrier/tracking metadata. Carrier APIs stay out of
+scope (extension point documented).

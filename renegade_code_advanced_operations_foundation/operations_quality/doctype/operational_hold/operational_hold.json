@@ -1,0 +1,277 @@
+{
+ "actions": [],
+ "autoname": "format:HOLD-{YYYY}-{########}",
+ "creation": "2026-07-10 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "hold_scope",
+  "status",
+  "column_break_head",
+  "company",
+  "reason",
+  "scope_section",
+  "handling_unit",
+  "storage_location",
+  "column_break_scope",
+  "batch_no",
+  "item_code",
+  "warehouse",
+  "blocks_section",
+  "block_move",
+  "block_pick",
+  "column_break_blocks",
+  "block_ship",
+  "block_receive_putaway",
+  "audit_section",
+  "placed_by",
+  "placed_at",
+  "placement_note",
+  "column_break_audit",
+  "released_by",
+  "released_at",
+  "release_note",
+  "reference_section",
+  "reference_doctype",
+  "reference_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "hold_scope",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Hold Scope",
+   "options": "Handling Unit\nStorage Location\nBatch\nItem-Warehouse",
+   "reqd": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Active\nReleased",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Reason",
+   "options": "Hold Reason",
+   "reqd": 1
+  },
+  {
+   "fieldname": "scope_section",
+   "fieldtype": "Section Break",
+   "label": "Scope"
+  },
+  {
+   "depends_on": "eval:doc.hold_scope==\"Handling Unit\"",
+   "fieldname": "handling_unit",
+   "fieldtype": "Link",
+   "label": "Handling Unit",
+   "mandatory_depends_on": "eval:doc.hold_scope==\"Handling Unit\"",
+   "options": "Handling Unit",
+   "search_index": 1
+  },
+  {
+   "depends_on": "eval:doc.hold_scope==\"Storage Location\"",
+   "fieldname": "storage_location",
+   "fieldtype": "Link",
+   "label": "Storage Location",
+   "mandatory_depends_on": "eval:doc.hold_scope==\"Storage Location\"",
+   "options": "Storage Location",
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_scope",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.hold_scope==\"Batch\"",
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch",
+   "mandatory_depends_on": "eval:doc.hold_scope==\"Batch\"",
+   "options": "Batch",
+   "search_index": 1
+  },
+  {
+   "depends_on": "eval:doc.hold_scope==\"Item-Warehouse\"",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "mandatory_depends_on": "eval:doc.hold_scope==\"Item-Warehouse\"",
+   "options": "Item",
+   "search_index": 1
+  },
+  {
+   "depends_on": "eval:doc.hold_scope==\"Item-Warehouse\"",
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "search_index": 1
+  },
+  {
+   "fieldname": "blocks_section",
+   "fieldtype": "Section Break",
+   "label": "Blocks"
+  },
+  {
+   "default": "1",
+   "fieldname": "block_move",
+   "fieldtype": "Check",
+   "label": "Block Moves"
+  },
+  {
+   "default": "1",
+   "fieldname": "block_pick",
+   "fieldtype": "Check",
+   "label": "Block Picking"
+  },
+  {
+   "fieldname": "column_break_blocks",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "block_ship",
+   "fieldtype": "Check",
+   "label": "Block Shipping"
+  },
+  {
+   "default": "0",
+   "fieldname": "block_receive_putaway",
+   "fieldtype": "Check",
+   "label": "Block Receiving Putaway"
+  },
+  {
+   "fieldname": "audit_section",
+   "fieldtype": "Section Break",
+   "label": "Audit"
+  },
+  {
+   "fieldname": "placed_by",
+   "fieldtype": "Link",
+   "label": "Placed By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "placed_at",
+   "fieldtype": "Datetime",
+   "label": "Placed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "placement_note",
+   "fieldtype": "Small Text",
+   "label": "Placement Note"
+  },
+  {
+   "fieldname": "column_break_audit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "released_by",
+   "fieldtype": "Link",
+   "label": "Released By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "released_at",
+   "fieldtype": "Datetime",
+   "label": "Released At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "release_note",
+   "fieldtype": "Small Text",
+   "label": "Release Note",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "reference_section",
+   "fieldtype": "Section Break",
+   "label": "Reference"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Data",
+   "label": "Reference DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Data",
+   "label": "Reference Name",
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-07-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Operations Quality",
+ "name": "Operational Hold",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Supervisor",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Operations Operator"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

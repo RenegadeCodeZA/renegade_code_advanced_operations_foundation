@@ -1,0 +1,119 @@
+{
+ "actions": [],
+ "autoname": "prompt",
+ "creation": "2026-07-10 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "description",
+  "requires_note",
+  "column_break_1",
+  "release_role",
+  "blocks_section",
+  "block_move",
+  "block_pick",
+  "column_break_blocks",
+  "block_ship",
+  "block_receive_putaway"
+ ],
+ "fields": [
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "default": "0",
+   "fieldname": "requires_note",
+   "fieldtype": "Check",
+   "label": "Requires Note on Placement"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Operations Supervisor",
+   "fieldname": "release_role",
+   "fieldtype": "Link",
+   "label": "Release Role",
+   "options": "Role"
+  },
+  {
+   "fieldname": "blocks_section",
+   "fieldtype": "Section Break",
+   "label": "Default Blocks"
+  },
+  {
+   "default": "1",
+   "fieldname": "block_move",
+   "fieldtype": "Check",
+   "label": "Block Moves"
+  },
+  {
+   "default": "1",
+   "fieldname": "block_pick",
+   "fieldtype": "Check",
+   "label": "Block Picking"
+  },
+  {
+   "fieldname": "column_break_blocks",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "block_ship",
+   "fieldtype": "Check",
+   "label": "Block Shipping"
+  },
+  {
+   "default": "0",
+   "fieldname": "block_receive_putaway",
+   "fieldtype": "Check",
+   "label": "Block Receiving Putaway"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-07-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Operations Quality",
+ "name": "Hold Reason",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Operations Supervisor"
+  },
+  {
+   "read": 1,
+   "role": "Operations Operator"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

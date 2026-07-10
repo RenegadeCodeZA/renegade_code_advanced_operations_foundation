@@ -88,12 +88,25 @@ DEFAULT_LABEL_TEMPLATES = [
 ]
 
 
+DEFAULT_HOLD_REASONS = [
+	{"name": "Quality Inspection", "block_move": 0, "block_pick": 1, "block_ship": 1,
+	 "block_receive_putaway": 0, "description": "Awaiting quality inspection outcome."},
+	{"name": "Damage", "block_move": 0, "block_pick": 1, "block_ship": 1,
+	 "requires_note": 1, "description": "Damaged goods pending disposition."},
+	{"name": "Recall", "block_move": 1, "block_pick": 1, "block_ship": 1,
+	 "block_receive_putaway": 1, "description": "Product recall — full stop."},
+	{"name": "Administrative", "block_move": 0, "block_pick": 1, "block_ship": 1,
+	 "description": "Administrative hold (billing, documentation, customer request)."},
+]
+
+
 def after_install():
 	ensure_operations_settings_defaults()
 	ensure_location_types()
 	ensure_hu_types()
 	ensure_task_types()
 	ensure_label_templates()
+	ensure_hold_reasons()
 
 
 def after_migrate():
@@ -102,6 +115,16 @@ def after_migrate():
 	ensure_hu_types()
 	ensure_task_types()
 	ensure_label_templates()
+	ensure_hold_reasons()
+
+
+def ensure_hold_reasons():
+	for spec in DEFAULT_HOLD_REASONS:
+		if frappe.db.exists("Hold Reason", spec["name"]):
+			continue
+		doc = frappe.get_doc({"doctype": "Hold Reason", **spec})
+		doc.flags.ignore_permissions = True
+		doc.insert()
 
 
 def ensure_label_templates():

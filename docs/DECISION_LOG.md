@@ -306,3 +306,29 @@ All four research memos delivered (01 stock ledger core, 02 transaction flows,
 03 frappe framework, 04 manufacturing/HRMS) — fully cited against the installed
 v16.25.0/v16.26.2/v16.12.0 source. Doctype specs and architecture reconciled against
 them (D-005…D-019).
+
+## D-020 — MariaDB snapshot isolation: conditional updates must treat error 1020 as "lost the race"
+
+**Date:** 2026-07-10
+**Context:** MariaDB ≥ 11.6 defaults `innodb_snapshot_isolation=ON`. Discovered live
+during F4 verification: when two transactions race a compare-and-set UPDATE on the
+same task row, the loser's UPDATE aborts with error 1020 ("Record has changed since
+last read", mapped by frappe to `QueryDeadlockError`) and MariaDB **implicitly rolls
+back the loser's entire transaction — savepoints included** (deadlock semantics),
+instead of the traditional lock-wait-then-match-zero-rows behavior.
+
+**Decision:** The task engine's `_conditional_update` catches `QueryDeadlockError`
+and returns False (= lost the race); callers then re-read in a fresh transaction and
+raise the domain conflict code. Any future compare-and-set in these apps must follow
+the same pattern; never assume savepoints survive a 1020/1213.
+
+**Verified:** concurrent HTTP claim race — winner `ok:true`, loser
+`FOUNDATION_TASK_ALREADY_CLAIMED` (409), no internal errors.
+
+## D-021 — Dev-loop caveat: web workers don't hot-reload through the Windows bind-mount
+
+**Date:** 2026-07-10 — werkzeug's inotify watcher can't see file changes on the
+bind-mounted Windows folders, so WEB-request code keeps running stale modules until
+`stop-bench + start-bench`. `bench execute`/`console`/`migrate` spawn fresh processes
+and always see current code. Recorded in ENVIRONMENT.md; not a production concern
+(production deploys restart workers).

@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "autoname": "prompt",
+ "creation": "2026-07-10 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "category",
+  "column_break_head",
+  "claim_mode",
+  "default_priority",
+  "required_role",
+  "behavior_section",
+  "allow_interleave",
+  "requires_handling_unit",
+  "requires_location_confirm",
+  "column_break_behavior",
+  "sla_minutes",
+  "execution_route",
+  "sync_back_handler",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "default": "Generic",
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Inbound\nOutbound\nInventory\nQuality\nManufacturing\nGeneric"
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Queue Pull",
+   "fieldname": "claim_mode",
+   "fieldtype": "Select",
+   "label": "Claim Mode",
+   "options": "Queue Pull\nManual Assign\nAuto Assign"
+  },
+  {
+   "default": "50",
+   "description": "Lower is more urgent.",
+   "fieldname": "default_priority",
+   "fieldtype": "Int",
+   "label": "Default Priority"
+  },
+  {
+   "default": "Operations Operator",
+   "fieldname": "required_role",
+   "fieldtype": "Link",
+   "label": "Required Role",
+   "options": "Role"
+  },
+  {
+   "fieldname": "behavior_section",
+   "fieldtype": "Section Break",
+   "label": "Behavior"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_interleave",
+   "fieldtype": "Check",
+   "label": "Allow Interleaving"
+  },
+  {
+   "default": "0",
+   "fieldname": "requires_handling_unit",
+   "fieldtype": "Check",
+   "label": "Requires Handling Unit"
+  },
+  {
+   "default": "0",
+   "fieldname": "requires_location_confirm",
+   "fieldtype": "Check",
+   "label": "Requires Location Confirmation"
+  },
+  {
+   "fieldname": "column_break_behavior",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "sla_minutes",
+   "fieldtype": "Int",
+   "label": "SLA (Minutes)"
+  },
+  {
+   "description": "Desk page route that executes this task type (scan UI).",
+   "fieldname": "execution_route",
+   "fieldtype": "Data",
+   "label": "Execution Route"
+  },
+  {
+   "description": "Dotted path called on completion to reconcile a wrapped document (D-009).",
+   "fieldname": "sync_back_handler",
+   "fieldtype": "Data",
+   "label": "Sync-Back Handler"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-07-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Operations Tasks",
+ "name": "Operations Task Type",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Operations Supervisor"
+  },
+  {
+   "read": 1,
+   "role": "Operations Operator"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

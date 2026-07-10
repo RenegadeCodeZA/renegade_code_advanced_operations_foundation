@@ -40,6 +40,21 @@ scheduler_events = {
 #   renegade_ops_label_context     — label render context providers (F5)
 #   renegade_ops_task_types        — task-type seeds + sync-back handlers (F4)
 
+# Foundation's own task types (depot/forge contribute their own via the same hook)
+renegade_ops_task_types = [
+	{
+		"name": "adhoc_move",
+		"title": "Ad-hoc Move",
+		"category": "Inventory",
+		"claim_mode": "Queue Pull",
+		"default_priority": 60,
+		"required_role": "Operations Operator",
+		"requires_handling_unit": 1,
+		"requires_location_confirm": 1,
+		"description": "Directed movement of a handling unit between locations.",
+	},
+]
+
 # Foundation's own config-key registrations
 renegade_ops_config_keys = {
 	"foundation.hu.nesting_max_depth": {

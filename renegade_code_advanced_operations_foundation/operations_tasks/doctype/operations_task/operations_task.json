@@ -1,0 +1,382 @@
+{
+ "actions": [],
+ "autoname": "format:TASK-{YYYY}-{##########}",
+ "creation": "2026-07-10 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "task_type",
+  "state",
+  "priority",
+  "column_break_head",
+  "company",
+  "warehouse",
+  "zone",
+  "grouping_section",
+  "group_key",
+  "column_break_grouping",
+  "sequence",
+  "due_at",
+  "assignment_section",
+  "assigned_to",
+  "claimed_by",
+  "column_break_assignment",
+  "claimed_at",
+  "started_at",
+  "completed_at",
+  "source_section",
+  "source_doctype",
+  "source_name",
+  "column_break_source",
+  "reference_doctype",
+  "reference_name",
+  "payload_section",
+  "item_code",
+  "qty",
+  "uom",
+  "column_break_payload1",
+  "batch_no",
+  "serial_no",
+  "column_break_payload2",
+  "handling_unit",
+  "target_handling_unit",
+  "locations_section",
+  "from_location",
+  "column_break_locations",
+  "to_location",
+  "suggested_to_location",
+  "detail_section",
+  "instructions",
+  "column_break_detail",
+  "exception_code",
+  "exception_note",
+  "completion_payload"
+ ],
+ "fields": [
+  {
+   "fieldname": "task_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Task Type",
+   "options": "Operations Task Type",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Open",
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "State",
+   "options": "Open\nReady\nClaimed\nIn Progress\nCompleted\nCancelled\nFailed",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "50",
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Priority",
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "description": "Zone-level storage location used for queue filtering.",
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "label": "Zone",
+   "options": "Storage Location",
+   "search_index": 1
+  },
+  {
+   "fieldname": "grouping_section",
+   "fieldtype": "Section Break",
+   "label": "Grouping"
+  },
+  {
+   "description": "Wave / cluster / trip grouping key.",
+   "fieldname": "group_key",
+   "fieldtype": "Data",
+   "label": "Group Key",
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_grouping",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Execution order within the group (pick path).",
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "label": "Sequence"
+  },
+  {
+   "fieldname": "due_at",
+   "fieldtype": "Datetime",
+   "label": "Due At"
+  },
+  {
+   "fieldname": "assignment_section",
+   "fieldtype": "Section Break",
+   "label": "Assignment"
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "label": "Assigned To",
+   "options": "Employee",
+   "search_index": 1
+  },
+  {
+   "fieldname": "claimed_by",
+   "fieldtype": "Link",
+   "label": "Claimed By",
+   "options": "Employee",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_assignment",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "claimed_at",
+   "fieldtype": "Datetime",
+   "label": "Claimed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Started At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "completed_at",
+   "fieldtype": "Datetime",
+   "label": "Completed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_section",
+   "fieldtype": "Section Break",
+   "label": "Source"
+  },
+  {
+   "description": "Why this task exists (Wave, Depot Receipt, Count Cycle, Job Card...).",
+   "fieldname": "source_doctype",
+   "fieldtype": "Data",
+   "label": "Source DocType"
+  },
+  {
+   "fieldname": "source_name",
+   "fieldtype": "Data",
+   "label": "Source Name",
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_source",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Data",
+   "label": "Reference DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Data",
+   "label": "Reference Name",
+   "search_index": 1
+  },
+  {
+   "fieldname": "payload_section",
+   "fieldtype": "Section Break",
+   "label": "Payload"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "search_index": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "label": "Qty (Stock UOM)"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "column_break_payload1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch",
+   "options": "Batch"
+  },
+  {
+   "fieldname": "serial_no",
+   "fieldtype": "Link",
+   "label": "Serial No",
+   "options": "Serial No"
+  },
+  {
+   "fieldname": "column_break_payload2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "handling_unit",
+   "fieldtype": "Link",
+   "label": "Handling Unit",
+   "options": "Handling Unit",
+   "search_index": 1
+  },
+  {
+   "fieldname": "target_handling_unit",
+   "fieldtype": "Link",
+   "label": "Target Handling Unit",
+   "options": "Handling Unit"
+  },
+  {
+   "fieldname": "locations_section",
+   "fieldtype": "Section Break",
+   "label": "Locations"
+  },
+  {
+   "fieldname": "from_location",
+   "fieldtype": "Link",
+   "label": "From Location",
+   "options": "Storage Location"
+  },
+  {
+   "fieldname": "column_break_locations",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "to_location",
+   "fieldtype": "Link",
+   "label": "To Location",
+   "options": "Storage Location"
+  },
+  {
+   "fieldname": "suggested_to_location",
+   "fieldtype": "Link",
+   "label": "Suggested To Location",
+   "options": "Storage Location",
+   "read_only": 1
+  },
+  {
+   "fieldname": "detail_section",
+   "fieldtype": "Section Break",
+   "label": "Detail"
+  },
+  {
+   "fieldname": "instructions",
+   "fieldtype": "Small Text",
+   "label": "Instructions"
+  },
+  {
+   "fieldname": "column_break_detail",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exception_code",
+   "fieldtype": "Data",
+   "label": "Exception Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "exception_note",
+   "fieldtype": "Small Text",
+   "label": "Exception Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "completion_payload",
+   "fieldtype": "JSON",
+   "label": "Completion Payload",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-07-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Operations Tasks",
+ "name": "Operations Task",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Supervisor",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Operations Operator"
+  }
+ ],
+ "sort_field": "priority",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "task_type",
+ "track_changes": 0
+}

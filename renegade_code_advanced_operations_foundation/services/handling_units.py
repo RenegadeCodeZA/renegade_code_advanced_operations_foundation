@@ -79,9 +79,9 @@ def _log_movement(hu_doc, movement_type, *, summary=None, task=None, voucher=Non
 
 
 def _current_employee():
-	if frappe.session.user in ("Administrator", "Guest"):
-		return None
-	return frappe.db.get_value("Employee", {"user_id": frappe.session.user, "status": "Active"}, "name")
+	from renegade_code_advanced_operations_foundation.services.performers import current_employee
+
+	return current_employee()
 
 
 def _emit(topic, hu_doc, payload=None):

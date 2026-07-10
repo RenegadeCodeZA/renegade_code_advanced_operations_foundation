@@ -37,12 +37,46 @@ def after_install():
 	ensure_operations_settings_defaults()
 	ensure_location_types()
 	ensure_hu_types()
+	ensure_task_types()
 
 
 def after_migrate():
 	ensure_operations_settings_defaults()
 	ensure_location_types()
 	ensure_hu_types()
+	ensure_task_types()
+
+
+def ensure_task_types():
+	"""Sync task types contributed via the renegade_ops_task_types hook.
+
+	Apps declare: renegade_ops_task_types = [{"name": "pick", "title": "Pick", ...}]
+	Existing types are updated field-by-field (idempotent); user-added types
+	are never touched.
+	"""
+	declared = []
+	for entry in frappe.get_hooks("renegade_ops_task_types") or []:
+		if isinstance(entry, dict):
+			declared.append(entry)
+		elif isinstance(entry, list):
+			declared.extend(entry)
+	for spec in declared:
+		spec = dict(spec)
+		name = spec.pop("name")
+		if frappe.db.exists("Operations Task Type", name):
+			doc = frappe.get_doc("Operations Task Type", name)
+			changed = False
+			for field, value in spec.items():
+				if doc.get(field) != value:
+					doc.set(field, value)
+					changed = True
+			if changed:
+				doc.flags.ignore_permissions = True
+				doc.save()
+		else:
+			doc = frappe.get_doc({"doctype": "Operations Task Type", "name": name, **spec})
+			doc.flags.ignore_permissions = True
+			doc.insert()
 
 
 def ensure_hu_types():

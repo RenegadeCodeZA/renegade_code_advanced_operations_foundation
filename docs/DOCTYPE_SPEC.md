@@ -154,9 +154,10 @@ Naming: prompt (Pallet, Carton, Tote…). Fields: `default_tare_kg`, `default_ma
 (Check — carton/pallet vs internal tote).
 
 ### 11. Handling Unit (LPN)
-Naming: service-assigned at creation: internal series `HU{########}` **or** SSCC-18
-(mode per Company Operations Profile; SSCC = extension digit + GS1 prefix + serial +
-check digit, counter per company). `name` **is** the scannable LPN.
+Naming: service-assigned at creation: internal series with company-embedded prefix
+(e.g. `HU-{company_abbr}-########` — per-company `tabSeries` counter row, D-016)
+**or** SSCC-18 (mode per Company Operations Profile; SSCC = extension digit + GS1
+prefix + serial + check digit, per-company counter). `name` **is** the scannable LPN.
 | Field | Type | Notes |
 |---|---|---|
 | hu_type | Link Handling Unit Type, reqd | |

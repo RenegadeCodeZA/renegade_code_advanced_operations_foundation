@@ -1,0 +1,163 @@
+{
+ "actions": [],
+ "autoname": "format:HUC-{##########}",
+ "creation": "2026-07-10 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "handling_unit",
+  "item_code",
+  "column_break_head",
+  "qty",
+  "uom",
+  "tracking_section",
+  "batch_no",
+  "serial_no",
+  "column_break_tracking",
+  "expiry_date",
+  "source_section",
+  "owner_company",
+  "column_break_source",
+  "source_voucher_type",
+  "source_voucher_no"
+ ],
+ "fields": [
+  {
+   "fieldname": "handling_unit",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Handling Unit",
+   "options": "Handling Unit",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Quantity in the item's stock UOM.",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty (Stock UOM)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "Stock UOM",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tracking_section",
+   "fieldtype": "Section Break",
+   "label": "Tracking"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch",
+   "options": "Batch",
+   "search_index": 1
+  },
+  {
+   "fieldname": "serial_no",
+   "fieldtype": "Link",
+   "label": "Serial No",
+   "options": "Serial No",
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_tracking",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Denormalized from Batch for fast FEFO queries.",
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date",
+   "search_index": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "source_section",
+   "fieldtype": "Section Break",
+   "label": "Source"
+  },
+  {
+   "fieldname": "owner_company",
+   "fieldtype": "Link",
+   "label": "Owner Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_source",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source_voucher_type",
+   "fieldtype": "Data",
+   "label": "Source Voucher Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_voucher_no",
+   "fieldtype": "Data",
+   "label": "Source Voucher No",
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-07-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Handling Units",
+ "name": "Handling Unit Content",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1
+  },
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Operations Supervisor"
+  },
+  {
+   "read": 1,
+   "role": "Operations Operator"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

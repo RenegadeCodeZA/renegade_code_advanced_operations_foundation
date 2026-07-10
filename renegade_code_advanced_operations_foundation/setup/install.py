@@ -26,14 +26,37 @@ DEFAULT_LOCATION_TYPES = [
 ]
 
 
+DEFAULT_HU_TYPES = [
+	{"name": "Pallet", "is_shippable": 1, "allow_nesting": 0, "default_max_weight_kg": 1000},
+	{"name": "Carton", "is_shippable": 1, "allow_nesting": 1, "parents": ["Pallet"]},
+	{"name": "Tote", "is_shippable": 0, "allow_nesting": 1, "parents": ["Pallet"]},
+]
+
+
 def after_install():
 	ensure_operations_settings_defaults()
 	ensure_location_types()
+	ensure_hu_types()
 
 
 def after_migrate():
 	ensure_operations_settings_defaults()
 	ensure_location_types()
+	ensure_hu_types()
+
+
+def ensure_hu_types():
+	"""Seed standard handling-unit types (idempotent; user-extensible data)."""
+	for spec in DEFAULT_HU_TYPES:
+		if frappe.db.exists("Handling Unit Type", spec["name"]):
+			continue
+		parents = spec.pop("parents", [])
+		doc = frappe.get_doc({"doctype": "Handling Unit Type", **spec})
+		for parent in parents:
+			doc.append("allowed_parent_types", {"hu_type": parent})
+		doc.flags.ignore_permissions = True
+		doc.insert()
+		spec["parents"] = parents
 
 
 def ensure_location_types():

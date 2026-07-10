@@ -1,0 +1,146 @@
+{
+ "actions": [],
+ "autoname": "prompt",
+ "creation": "2026-07-10 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "is_shippable",
+  "allow_nesting",
+  "column_break_flags",
+  "default_tare_kg",
+  "default_max_weight_kg",
+  "dimensions_section",
+  "length_cm",
+  "column_break_dim1",
+  "width_cm",
+  "column_break_dim2",
+  "height_cm",
+  "nesting_section",
+  "allowed_parent_types",
+  "description"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "description": "Shippable containers (cartons, pallets) can be staged and shipped; internal containers (totes) cannot.",
+   "fieldname": "is_shippable",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Shippable"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_nesting",
+   "fieldtype": "Check",
+   "label": "Allow Nesting Into Parents"
+  },
+  {
+   "fieldname": "column_break_flags",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "default_tare_kg",
+   "fieldtype": "Float",
+   "label": "Default Tare Weight (kg)"
+  },
+  {
+   "default": "0",
+   "fieldname": "default_max_weight_kg",
+   "fieldtype": "Float",
+   "label": "Default Max Weight (kg)"
+  },
+  {
+   "fieldname": "dimensions_section",
+   "fieldtype": "Section Break",
+   "label": "Dimensions"
+  },
+  {
+   "default": "0",
+   "fieldname": "length_cm",
+   "fieldtype": "Float",
+   "label": "Length (cm)"
+  },
+  {
+   "fieldname": "column_break_dim1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "width_cm",
+   "fieldtype": "Float",
+   "label": "Width (cm)"
+  },
+  {
+   "fieldname": "column_break_dim2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "height_cm",
+   "fieldtype": "Float",
+   "label": "Height (cm)"
+  },
+  {
+   "fieldname": "nesting_section",
+   "fieldtype": "Section Break",
+   "label": "Nesting"
+  },
+  {
+   "description": "Types this unit may be nested into. Empty = any type that allows nesting.",
+   "fieldname": "allowed_parent_types",
+   "fieldtype": "Table MultiSelect",
+   "label": "Allowed Parent Types",
+   "options": "Handling Unit Type Parent"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-07-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Handling Units",
+ "name": "Handling Unit Type",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Operations Supervisor"
+  },
+  {
+   "read": 1,
+   "role": "Operations Operator"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

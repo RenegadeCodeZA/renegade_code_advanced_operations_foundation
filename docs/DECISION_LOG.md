@@ -332,3 +332,54 @@ bind-mounted Windows folders, so WEB-request code keeps running stale modules un
 `stop-bench + start-bench`. `bench execute`/`console`/`migrate` spawn fresh processes
 and always see current code. Recorded in ENVIRONMENT.md; not a production concern
 (production deploys restart workers).
+
+## D-022 — Receipt serial/batch posting via `use_serial_batch_fields`
+
+**Date:** 2026-07-10
+**Context:** v16 vouchers accept serial/batch either as a pre-built Serial and Batch
+Bundle or via `use_serial_batch_fields=1` + batch_no/serial_no on the item row, which
+core converts into a bundle on submit (official compatibility path, visible in the UI).
+Building bundles directly with `SerialBatchCreation` pre-insert requires voucher
+back-linking gymnastics.
+
+**Decision:** Depot receiving creates Batch docs explicitly at confirm time (so HU
+contents can reference them), then posts Purchase Receipts with
+`use_serial_batch_fields=1` and the batch/serial values on the rows — core builds the
+inward bundles on submit. Outbound DNs at ship-confirm use the same mechanism with the
+exact batch/serial from Wave Allocations. Revisit to direct SBB construction only if a
+profiling need appears; the ledger outcome (bundles, SLEs) is identical.
+
+## D-023 — Cross-dock ↔ wave seam (v1 boundary)
+
+**Date:** 2026-07-11
+**Context:** Opportunistic cross-dock claims receipt HUs for open SO demand and moves
+them to staging; wave allocation deliberately excludes staging locations. During the
+two-company e2e this interplay starved a wave when cross-dock was left enabled on a
+warehouse whose demo scenario expected pick-from-stock.
+
+**Decision:** v1 keeps the two paths disjoint and explicit: stock claimed by a
+cross-dock directive ships via its directive/load path; wave allocation never sees
+staging. The opportunistic matcher additionally skips ship-blocked (held) HUs. The
+config key `depot.crossdock.opportunistic` defaults to false and is a deliberate
+per-warehouse opt-in. Documented in the operator walkthrough; a future enhancement can
+teach wave allocation to consume matched directives (directive-aware allocation) —
+schema already carries everything needed (directive links SO + HU).
+
+## D-024 — e2e verification outcomes (mission gate)
+
+**Date:** 2026-07-11 — the full flow (receive incl. batch+expiry+serials, QA
+hold/release via trigger rules, directed putaway, min/max replenishment, wave →
+pick-to-LPN, pack verification, staging, load, ship-confirm with DN + Pick List
+mirror + manifest, RMA restock, blind count → variance → Stock Reconciliation)
+ran green on BOTH companies of one site (scripts: demo_data, verify_e2e,
+rtc_flow_only). Location-vs-ledger reconciliation reported zero mismatches for the
+demo items in both warehouses. Two defects found & fixed on the way: `set_config`
+missed warehouse-scoped rows (company normalization) and a MariaDB reserved-word
+alias in the pick-accuracy report.
+
+## Mission closure note
+
+All roadmap phases F1-F6 and D1-D10 are implemented, live-verified, and committed.
+Out-of-scope items per mission (forge, middleware, carrier APIs, PLC/IoT, HRMS
+shift/attendance, offline sync, automated test suite) remain documented extension
+points only. This log holds every open decision made during the build.

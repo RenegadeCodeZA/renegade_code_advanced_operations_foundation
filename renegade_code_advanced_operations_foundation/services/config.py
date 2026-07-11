@@ -107,6 +107,9 @@ def clear_config_cache(key: str | None = None):
 
 def set_config(key: str, value, *, scope: str = "Site", company: str | None = None, warehouse: str | None = None):
 	"""Create or update a scoped config value (service/API path)."""
+	# mirror the doctype's scope normalization so lookups match stored rows
+	if scope == "Warehouse" and warehouse and not company:
+		company = frappe.db.get_value("Warehouse", warehouse, "company")
 	filters = {
 		"config_key": key,
 		"scope": scope,

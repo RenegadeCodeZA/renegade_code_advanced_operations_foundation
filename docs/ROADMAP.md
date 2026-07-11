@@ -164,3 +164,15 @@ Docs currency audit; both git histories clean.
   patches for data migrations.
 - Bulk/heavy operations always land as background jobs from day one.
 - Every new endpoint enters the API contract catalog in the same phase.
+
+---
+
+## Status (2026-07-11)
+
+Every phase above is COMPLETE and live-verified on `advops.localhost`:
+Phase 0 (environment), Phase 1 (research memos 01-04), Phase 2 (planning docs),
+F1-F6 (foundation: kernel, locations, handling units, task engine, scan+label,
+quality+genealogy), D1-D10 (depot: platform, inbound, putaway, replenishment,
+waves/picking, packing/shipping, counting, returns/kitting/cross-dock, supervisor
+experience, demo data + two-company e2e). Verification evidence lives in the
+per-phase commit messages and `renegade_code_depot/scripts/verify_*.py`.

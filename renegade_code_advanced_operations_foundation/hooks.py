@@ -21,6 +21,15 @@ after_migrate = ["renegade_code_advanced_operations_foundation.setup.install.aft
 # -------------
 app_include_js = "renegade_ops_scanner.bundle.js"
 
+# Jinja methods for Print Formats / web templates
+# ----------------------------------------------
+jinja = {
+	"methods": [
+		"renegade_code_advanced_operations_foundation.jinja.rc_barcode_svg",
+		"renegade_code_advanced_operations_foundation.jinja.rc_qr_svg",
+	]
+}
+
 # Fixtures
 # --------
 fixtures = [

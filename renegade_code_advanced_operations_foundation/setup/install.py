@@ -100,6 +100,13 @@ DEFAULT_HOLD_REASONS = [
 ]
 
 
+DEFAULT_TEMPERATURE_ZONES = [
+	{"name": "Ambient", "min_c": 10, "max_c": 25, "description": "Room temperature / dry goods."},
+	{"name": "Chilled", "min_c": 0, "max_c": 8, "description": "Refrigerated / cold chain."},
+	{"name": "Frozen", "min_c": -25, "max_c": -18, "description": "Frozen storage."},
+]
+
+
 def after_install():
 	ensure_operations_settings_defaults()
 	ensure_location_types()
@@ -107,6 +114,7 @@ def after_install():
 	ensure_task_types()
 	ensure_label_templates()
 	ensure_hold_reasons()
+	ensure_temperature_zones()
 
 
 def after_migrate():
@@ -116,6 +124,16 @@ def after_migrate():
 	ensure_task_types()
 	ensure_label_templates()
 	ensure_hold_reasons()
+	ensure_temperature_zones()
+
+
+def ensure_temperature_zones():
+	for spec in DEFAULT_TEMPERATURE_ZONES:
+		if frappe.db.exists("Temperature Zone", spec["name"]):
+			continue
+		doc = frappe.get_doc({"doctype": "Temperature Zone", **spec})
+		doc.flags.ignore_permissions = True
+		doc.insert()
 
 
 def ensure_hold_reasons():

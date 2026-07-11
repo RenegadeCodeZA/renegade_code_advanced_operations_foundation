@@ -383,3 +383,39 @@ All roadmap phases F1-F6 and D1-D10 are implemented, live-verified, and committe
 Out-of-scope items per mission (forge, middleware, carrier APIs, PLC/IoT, HRMS
 shift/attendance, offline sync, automated test suite) remain documented extension
 points only. This log holds every open decision made during the build.
+
+## D-025 — Extend vs decouple: keep decoupled; breadcrumb hybrid approved (not yet built)
+
+**Date:** 2026-07-11
+**Context:** Deep re-analysis of whether to embed into ERPNext core rather than run
+parallel doctypes (two independent source-cited reviews — memo 05). Prompted by a
+preference to avoid parallel processes and by the "Bin" terminology work.
+
+**Decision:**
+1. **Keep the current decoupled design** as primary (own execution/physical doctypes;
+   post to core through public documents). Both reviews scored it decisively highest on
+   upgrade-safety, DDL cost, data-model fit, and bin-level availability.
+2. **Reject** full embed via `extend_doctype_class`/`override_doctype_class` on stock
+   controllers, driving core Pick List as the engine, and Warehouse-as-location-tree —
+   all weld us to internals or lose the generality forge needs.
+3. **Approved but NOT yet implemented — optional breadcrumb hybrid:** thin
+   `storage_location` + `handling_unit` custom Link fields on transaction *line*
+   doctypes only (Purchase Receipt Item, Delivery Note Item, Stock Entry Detail, Pick
+   List Item) — **never on Stock Ledger Entry or Bin**. They auto-propagate through
+   `get_mapped_doc` (mapper.py:197-202), letting a core Delivery Note show which
+   bin/LPN it shipped from with zero controller coupling. Must ship via `custom/*.json`
+   and be guarded by an upgrade smoke-test (custom fields fail *silently* if core
+   renames an anchor field — meta.py:1022-1025/440-444). Awaiting user go-ahead.
+4. **Reserved escalation:** promote `handling_unit` alone to an ERPNext Inventory
+   Dimension with `validate_negative_stock` *only* if ledger-enforced HU-level
+   availability is ever required — accepting indexed columns on SLE. This refines
+   **D-005** (which rejected Inventory Dimension as the *primary* location model — still
+   correct): side-tables stay primary; the default bridge is the custom-field
+   breadcrumb, not the dimension.
+
+**Guardrail policy (adopted regardless):** keep reconciling bin/LPN truth to core Bin/
+SLE (Location-Ledger Reconciliation report), keep owning rollup fields on emitted core
+docs, and add CI upgrade smoke-tests for every core seam (hooked methods, custom-field
+anchors, mixins) so an ERPNext bump fails CI, not production.
+
+**Full analysis:** `docs/research/05-extend-vs-decouple-analysis.md`.

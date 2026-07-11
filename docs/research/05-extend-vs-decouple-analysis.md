@@ -417,3 +417,52 @@ capabilities the decoupled-plus-breadcrumb hybrid already delivers.
 This upgrades D-005: **D-005 rejected Inventory Dimension as the *primary* location model — still correct;
 the hybrid keeps side-tables primary and adds a thin custom-field breadcrumb (not the dimension) as the
 default, reserving the dimension for optional HU negative-stock enforcement only.**
+
+---
+
+## Second independent review — reconciliation
+
+A second analyst reviewed the same question independently (originally written to
+`05-extend-vs-decouple.md`, now folded in here). It **converged on the same core
+verdict** — reject full embed / Inventory-Dimension-as-primary / driving core Pick
+List; keep the decoupled design — scoring the options /50: Full-embed 27,
+Inventory-Dimension 27, Decoupled 47, Decoupled+targeted-seams 45.
+
+It added three findings that **sharpen the caveats on the custom-field breadcrumb
+hybrid** and are adopted into the recommendation:
+
+1. **Custom fields are real DDL on the core table.** A custom field on a core child
+   doctype is an `ALTER TABLE` on that core table (custom_field.py:208-218). On the
+   transaction *line* tables (Purchase Receipt Item, Delivery Note Item, Stock Entry
+   Detail, Pick List Item) this is acceptable — they grow with documents, not with
+   ledger volume. It is **not** acceptable on `Stock Ledger Entry` or `Bin` (the hot
+   ledger tables): both memos agree the breadcrumb must never target SLE/Bin. (Only an
+   Inventory Dimension touches SLE, and only for optional HU negative-stock
+   enforcement — the reserved escalation.)
+
+2. **The real upgrade risk is silent drift, not breakage.** Custom fields and property
+   setters survive upgrades (core JSON is never edited), but if a future ERPNext
+   release renames or removes a field we anchor to (`insert_after`) or target with a
+   property setter, it fails **soft and silent** — the field is appended at the end,
+   the property setter becomes a no-op, and migrate throws no error
+   (meta.py:1022-1025, 440-444). Mitigation, now part of the policy: ship the fields
+   via `custom/<doctype>.json` (self-healing each migrate) **and** add an upgrade
+   smoke-test asserting each anchor field still exists, each hooked method still fires,
+   and each mixin still subclasses current core — so an ERPNext bump breaks CI, not
+   production.
+
+3. **The decoupling tax we already pay (and must keep paying):** reconcile our
+   bin/LPN balances to core warehouse-level Bin/SLE (the Location-Ledger
+   Reconciliation report already does this), and own the rollup fields on the core
+   documents we emit (received_qty, picked_qty, per_delivered). This is a feature of
+   the design, not a defect — it's the price of upgrade safety.
+
+**Reconciled recommendation (unchanged in direction, tightened in caveats):** keep the
+decoupled design; if/when we want core Delivery Notes to show the shipping bin/LPN,
+add the thin `storage_location` + `handling_unit` breadcrumb fields **on transaction
+line doctypes only, never SLE/Bin**, delivered via `custom/*.json`, guarded by an
+upgrade smoke-test. Reserve an Inventory Dimension on `handling_unit` alone for the
+single case of ledger-enforced HU availability. Both independent reviews agree the
+current `hooks.py` (doc_events, strategy/config/task-type registries, event
+subscribers, idempotent install, `doctype_js`) is the correct seam set and is already
+in place.

@@ -419,3 +419,70 @@ docs, and add CI upgrade smoke-tests for every core seam (hooked methods, custom
 anchors, mixins) so an ERPNext bump fails CI, not production.
 
 **Full analysis:** `docs/research/05-extend-vs-decouple-analysis.md`.
+
+## D-026 — Forge owns scheduling by disabling core capacity planning (not forking it)
+
+**Date:** 2026-07-13
+**Context:** Building renegade_code_forge (MES). ERPNext has no finite-capacity
+scheduler — only greedy forward slot-filling inside `Work Order.create_job_card`,
+gated by Manufacturing Settings `disable_capacity_planning` / `capacity_planning_for_days`
+(memo 04 §A3, memo 06). Forge must own scheduling without forking the Work Order or
+Job Card controllers.
+
+**Decision:** On install/enable, forge sets Manufacturing Settings
+`disable_capacity_planning = 1` (guarded by a Forge Settings toggle
+`manage_capacity_planning`). Core then creates Job Cards at WO submit **without**
+greedy time-slotting; forge's scheduler writes the schedule onto those Job Cards
+(workstation, expected start/end, scheduled_time_logs) and onto Work Order Operation
+rows. This replaces core scheduling behaviour purely through a sanctioned setting —
+zero controller fork. Scheduling itself is a foundation-registered strategy
+(`finite_capacity` | `priority_dispatch`), configurable per site/company/work-center.
+
+**Rejected:** overriding `create_job_card` (welds to controller internals — cf. D-025
+extend analysis); letting core greedy-schedule then re-scheduling (double work + fights
+core's own overlap checks).
+
+## D-027 — Forge wraps Work Order + Job Card; Production Run / Scheduled Operation are coordinators, not copies
+
+**Date:** 2026-07-13
+**Context:** D-009 contract. Work Order status is derived from Stock Entries; Job Card
+status from time logs; both refuse hand-set status.
+
+**Decision:** Forge adds NO doctype that duplicates Work Order or Job Card fields.
+`Production Run` is a thin per-Work-Order cockpit that references the WO for all real
+data and holds only forge-side execution state (staging status, manufacture entry ref,
+operation rollup). `Scheduled Operation` holds the schedule/dispatch placement and
+links to the Work Order Operation row and the Job Card. Execution drives the Job Card's
+own whitelisted API (`make_time_log` / `complete_job_card`); a foundation task
+sync-back handler keeps the forge Task and the Job Card in lockstep, both derivable
+from the same events (preserves core's derived-status discipline, D-009 #2).
+
+## D-028 — Forge↔Depot integration is soft and feature-detected (staging + FG putaway)
+
+**Date:** 2026-07-13
+**Context:** Platform law: no hard dependency in either direction between depot and
+forge. Both may run together or independently.
+
+**Decision:** Forge depends on foundation only. It detects depot via
+`frappe.get_installed_apps()` / guarded import (memo 06 §8). When depot is present,
+material staging routes through depot's directed move/pick services and finished goods
+flow into depot putaway; the forge↔depot line-side replenishment seam (foundation
+ARCHITECTURE §7) activates. When depot is absent, forge stages with a plain Stock Entry
+(`Material Transfer for Manufacture`) or a Pick List from the Work Order, and produces
+FG into the FG warehouse directly. Staging strategy `Auto` resolves to `depot_directed`
+if depot is installed, else `direct_transfer`. Verified both modes in F7.
+
+## D-029 — Manufacture posting via core make_stock_entry; unit-level genealogy is ours
+
+**Date:** 2026-07-13
+**Context:** Memo 04 §A5 / memo 06 §6-7: one Manufacture Stock Entry carries consumed
+(`is_finished_item=0`) + produced (`is_finished_item=1`) rows, each with its own Serial
+and Batch Bundle; core keeps only voucher-level genealogy (Serial No.work_order,
+Batch.reference_name) — no unit-to-unit edges.
+
+**Decision:** Forge posts manufacture through the core module function
+`make_stock_entry(work_order, "Manufacture", qty)` → insert → submit (respecting
+backflush policy, skip_transfer, pre-created Inactive serials). Immediately after
+submit, forge reads the consumed and produced bundle rows off the Stock Entry and writes
+foundation `Item Genealogy Edge` rows for the exact unit-level consumed-into /
+produced-from parentage — additive, keyed on (Stock Entry, bundle row), never a fork.

@@ -33,7 +33,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Trigger Event",
-   "options": "Receiving\nReturn Receiving\nPutaway Complete\nAd Hoc",
+   "options": "Receiving\nReturn Receiving\nPutaway Complete\nIn-Process\nProduction Complete\nAd Hoc",
    "reqd": 1
   },
   {
